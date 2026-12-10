@@ -2,6 +2,7 @@ package com.giraone.s3kit.config;
 
 import com.giraone.s3kit.S3Service;
 import com.giraone.s3kit.S3ServiceAwsSdkImpl;
+import com.giraone.s3kit.presign.S3PreSignedUrlService;
 import com.giraone.s3kit.metrics.S3MicrometerMetricPublisher;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
@@ -20,6 +21,8 @@ import software.amazon.awssdk.http.apache5.Apache5HttpClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3ClientBuilder;
+import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.utils.StringUtils;
 
 import java.net.URI;
@@ -69,6 +72,24 @@ public class S3ClientConfiguration {
         final S3Client client = builder.build();
         LOGGER.debug("{} was built", client.getClass());
         return client;
+    }
+
+    @Bean(destroyMethod = "close")
+    public S3Presigner s3Presigner(
+        final S3ClientConfigurationProperties s3props, final AwsCredentialsProvider credentialsProvider) {
+        S3Presigner.Builder builder = S3Presigner.builder()
+            .region(Region.of(s3props.getRegion() == null ? "default" : s3props.getRegion()))
+            .credentialsProvider(credentialsProvider)
+            .serviceConfiguration(S3Configuration.builder().pathStyleAccessEnabled(true).build());
+        if (s3props.getEndpoint() != null) {
+            builder = builder.endpointOverride(URI.create(s3props.getEndpoint()));
+        }
+        return builder.build();
+    }
+
+    @Bean
+    public S3PreSignedUrlService s3PreSignedUrlService(final S3Presigner presigner) {
+        return new S3PreSignedUrlService(presigner);
     }
 
     @Bean

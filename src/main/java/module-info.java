@@ -24,6 +24,7 @@ module com.giraone.s3kit {
     exports com.giraone.s3kit.exceptions;
     exports com.giraone.s3kit.metrics;
     exports com.giraone.s3kit.model;
+    exports com.giraone.s3kit.presign;
 
     opens com.giraone.s3kit.config to spring.beans, spring.context;
 }

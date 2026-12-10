@@ -46,6 +46,26 @@ try (S3Download download = s3Service.fetch("bucket", "dir/big.bin")) {
 All failures are reported as `S3CallFailedException` (with `getHttpStatusCode()`).
 HTTP status results are plain `int` values (e.g. 200, 404).
 
+`S3PreSignedUrlService.createPreSignedUrl(bucket, key, PreSignedMethod.GET|PUT, validity, cacheControlSeconds)` creates
+pre-signed URLs (signed locally, no S3 call). `cacheControlSeconds` (GET only) adds `Cache-Control: max-age=n` to the response.
+
+Example:
+
+```java
+{
+    S3Presigner presigner = S3Presigner.builder()
+        .region(Region.of("default"))
+        .endpointOverride(endpoint)
+        .credentialsProvider(() -> credentials)
+        .serviceConfiguration(S3Configuration.builder().pathStyleAccessEnabled(true).build())
+        .build();
+    S3PreSignedUrlService service = new S3PreSignedUrlService(presigner);
+    URI url = service.createPreSignedUrl("my-bucket", "path/file.txt", PreSignedMethod.GET, Duration.ofMinutes(5), 120);
+    HttpURLConnection connection = (HttpURLConnection) url.toURL().openConnection();
+    byte[] objectBody = connection.getInputStream().readAllBytes();
+}
+```
+
 ## Configuration (prefix `s3-properties`)
 
 | Property                         | Default        | Description                                                     |

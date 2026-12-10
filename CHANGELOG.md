@@ -1,5 +1,6 @@
-# 1.2.1-SNAPSHOT (2026-11-28)
+# 1.3.0-SNAPSHOT (2026-12-10)
 
+- New `S3PreSignedUrlService` for pre-signed GET/PUT URLs (with optional Cache-Control for GET).
 - Upgrade to aws-sdk 2.60.3
 
 # 1.2.0-SNAPSHOT (2026-11-28)

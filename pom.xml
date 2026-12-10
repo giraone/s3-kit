@@ -13,7 +13,7 @@
 
   <groupId>com.giraone.s3</groupId>
   <artifactId>s3kit</artifactId>
-  <version>1.2.1-SNAPSHOT</version>
+  <version>1.3.0-SNAPSHOT</version>
 
   <name>s3kit</name>
   <description>Java library for S3 access, based AWS SDK</description>
