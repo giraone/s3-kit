@@ -13,7 +13,7 @@
 
   <groupId>com.giraone.s3</groupId>
   <artifactId>s3kit</artifactId>
-  <version>1.2.0-SNAPSHOT</version>
+  <version>1.2.1-SNAPSHOT</version>
 
   <name>s3kit</name>
   <description>Java library for S3 access, based AWS SDK</description>
@@ -26,14 +26,14 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <!-- Runtime dependency versions -->
-    <aws-sdk.version>2.59.11</aws-sdk.version>
+    <aws-sdk.version>2.60.3</aws-sdk.version>
     <aws-apache-client.version>2.56.0</aws-apache-client.version>
-    <aws-sdk-crt.version>0.50.2</aws-sdk-crt.version>
+    <aws-sdk-crt.version>0.50.3</aws-sdk-crt.version>
     <!-- Test dependency versions -->
     <testcontainers.version>2.0.5</testcontainers.version>
     <s3mock.image.version>5.2.3</s3mock.image.version>
     <!-- Plugin dependency versions -->
-    <maven-versions-plugin.version>2.25.3</maven-versions-plugin.version>
+    <maven-versions-plugin.version>2.26.0</maven-versions-plugin.version>
   </properties>
 
   <dependencyManagement>

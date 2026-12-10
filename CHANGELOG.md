@@ -1,3 +1,7 @@
+# 1.2.1-SNAPSHOT (2026-11-28)
+
+- Upgrade to aws-sdk 2.60.3
+
 # 1.2.0-SNAPSHOT (2026-11-28)
 
 - Upgrade to Spring Boot 4.2.0, aws-sdk 2.59.11
